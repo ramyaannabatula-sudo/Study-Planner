@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Study Planner</title>
+</head>
+<body>
+      <h1>My study planner</h1>
+          <form method="POST">
+              <input type="text" name="task_name" placeholder="Enter a task">
+              <input type="hidden" name="action" value="add">
+              <button type = "submit">add task</button>
+          </form>
+      <h3>My tasks</h3>
+          {% for task in tasks %}
+          {{task}}
+          <form method="POST">
+              <input type="hidden" name="task_index" value="{{loop.index0}}">
+              <input type="hidden" name="action" value="complete">
+              <button type = "submit">Complete</button>
+          </form>
+         <hr> {% endfor %}
+    <h3>Completed Tasks</h3>
+    {% for completed_task in completed_tasks %}
+    {{completed_task}}
+    <hr>{% endfor %}
+
+</body>
+</html>
